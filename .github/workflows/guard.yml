@@ -1,0 +1,14 @@
+name: Guard main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  guard:
+    uses: streichnoah/software-factory/.github/workflows/guard-main.yml@main
