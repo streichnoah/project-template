@@ -1,4 +1,7 @@
 {
+  "enabledPlugins": {
+    "core@software-factory": true
+  },
   "extraKnownMarketplaces": {
     "software-factory": {
       "source": {
@@ -7,8 +10,5 @@
       },
       "autoUpdate": true
     }
-  },
-  "enabledPlugins": {
-    "core@software-factory": true
   }
 }
