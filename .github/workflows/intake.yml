@@ -1,0 +1,24 @@
+name: Intake
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  intake:
+    if: >-
+      (github.event_name == 'issues' && github.event.label.name == 'idea') ||
+      (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+       contains(github.event.issue.labels.*.name, 'idea') &&
+       github.event.comment.user.type != 'Bot')
+    uses: streichnoah/software-factory/.github/workflows/intake.yml@main
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FACTORY_APP_PRIVATE_KEY: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}

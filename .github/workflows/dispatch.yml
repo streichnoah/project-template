@@ -1,0 +1,14 @@
+name: Dispatch
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: read
+
+jobs:
+  dispatch:
+    uses: streichnoah/software-factory/.github/workflows/dispatch.yml@main
+    secrets:
+      FACTORY_APP_PRIVATE_KEY: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
