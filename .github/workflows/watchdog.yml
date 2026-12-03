@@ -1,0 +1,26 @@
+name: Watchdog
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only report what would be done.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  actions: write
+  statuses: read
+
+jobs:
+  watchdog:
+    uses: streichnoah/software-factory/.github/workflows/watchdog.yml@main
+    with:
+      dry-run: ${{ inputs.dry-run || false }}
+    secrets:
+      FACTORY_APP_PRIVATE_KEY: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
